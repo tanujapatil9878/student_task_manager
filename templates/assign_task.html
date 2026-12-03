@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Assign Task</h2>
+
+<form method="POST" action="{{ url_for('assign_task') }}">
+
+    <div class="mb-3">
+
+        <label 
+            for="student_id" class="form-label"
+        >
+            Student
+        </label>
+
+        <select 
+            id="student_id" 
+            name="student_id" 
+            class="form-select" 
+            required
+        >
+            <option value="">
+                Select a student
+            </option>
+
+            {% for student in students %}
+
+                <option value="{{ student.student_id }}">
+
+                    {{ student.first_name }} {{ student.last_name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label for="task_id" class="form-label">
+            Task
+        </label>
+
+        <select 
+            id="task_id" 
+            name="task_id" 
+            class="form-select" 
+            required
+        >
+            <option value="">
+                Select a task
+            </option>
+
+            {% for task in tasks %}
+
+                <option value="{{ task.task_id }}">{{ task.task_name }}</option>
+
+            {% endfor %}
+            
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="submission_status" class="form-label">Submission Status</label>
+        <select id="submission_status" name="submission_status" class="form-select" required>
+            <option value="">Select status</option>
+            <option value="Pending">Pending</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Late">Late</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="marks_obtained" class="form-label">Marks Obtained</label>
+        <input
+            id="marks_obtained"
+            type="number"
+            name="marks_obtained"
+            class="form-control"
+            min="0"
+        >
+    </div>
+
+    <div class="mb-3">
+        <label for="remarks" class="form-label">Remarks</label>
+        <textarea
+            id="remarks"
+            name="remarks"
+            class="form-control"
+            rows="3"
+        ></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Assign Task</button>
+</form>
+{% endblock %}

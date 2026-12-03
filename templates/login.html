@@ -1,0 +1,179 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        Student Task Manager
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 4px 12px rgb(0, 0, 0, 0.2);
+        }
+
+        .profile-placeholder {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+        <div class="card login-card shadow">
+
+            <div class="card-body p-4">
+
+                <h1 class="h3 text-center mb-4">
+                    Login
+                </h1>
+
+                {% if error %}
+
+                <div class="alert alert-danger" role="alert">
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+                <form action="/login" method="POST">
+
+                    <div class="mb-3">
+
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-control"
+                            required
+                            autofocus
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div
+        class="modal fade"
+        id="welcomeModal"
+        tabindex="-1"
+        aria-labelledby="welcomeModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content text-center">
+
+                <div class="modal-body p-4">
+
+                    <img
+                        src="{{ url_for('static', filename='image/profile.jpeg') }}"
+                        alt="Profile picture"
+                        class="profile-img mb-3"
+                        onerror="this.style.display='none'; document.getElementById('profilePlaceholder').style.display='flex';"
+                    >
+
+                    <div
+                        id="profilePlaceholder"
+                        class="profile-placeholder"
+                        style="display: none;"
+                    >
+                        Hello 👋
+                    </div>
+
+                    <h2 id="welcomeModalLabel" class="h3">Hello 👋</h2>
+
+                    <p>
+                        Welcome to Student Task Manager!<br>
+                        Proudly developed by <strong>Tanuja Patil</strong>.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal"
+                    >
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <! -- Modal JS -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modalElement = document.getElementById("welcomeModal");
+            const welcomeModal = new bootstrap.Modal(modalElement);
+            welcomeModal.show();
+        });
+    </script>
+</body>
+</html>
